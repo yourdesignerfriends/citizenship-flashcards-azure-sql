@@ -1,69 +1,52 @@
+// I use Next.js Link to navigate to the categories page without a full page reload.
+import Link from "next/link";
+// I use Next.js Image to size and optimize the homepage illustration.
 import Image from "next/image";
+// I reuse the shared hero component to introduce the homepage.
+import PageHero from "@/components/PageHero/PageHero";
+// I import the styles that are specific to this page.
 import styles from "./page.module.css";
 
-export default function Home() {
+// I define this page's title and description so browsers and search engines can identify and summarize it.
+// I export them as metadata so Next.js can add them to the page's document head.
+export const metadata = {
+  title: "Civics Questions and Answers | US Citizenship Flashcards",
+  description:
+    "Prepare for the U.S. naturalization civics test with confidence. Every question you study brings you closer to your goal.",
+};
+
+// I define the component that renders the homepage content.
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
+    <>
+      {/* I use the shared PageHero to introduce my homepage with its label, title, and description. */}
+      <PageHero
+        kicker="U.S. Citizenship Flashcards"
+        title="Civics Questions and Answers"
+        description="Study questions for the U.S. naturalization civics test."
+      />
+      {/* I group the motivational message, illustration, and study link into one section. */}
+      <section className={styles.motivation} aria-label="Start studying">
+        {/* I describe the illustration for screen readers and provide its dimensions and responsive sizes. */}
         <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          className={styles.illustration}
+          src="/happy.png"
+          alt="Illustration of a student preparing for the civics test and moving toward the U.S. Capitol"
+          width={1152}
+          height={768}
+          sizes="(max-width: 699px) 100vw, 50vw"
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
+        {/* I encourage visitors to study and give them a clear path to the categories. */}
+        <div className={styles.message}>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Every question you study today is a step closer to your goal. Prepare
+            for the naturalization test with confidence. You can do it!
           </p>
+          <Link className={styles.button} href="/categories">
+            Study now
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
