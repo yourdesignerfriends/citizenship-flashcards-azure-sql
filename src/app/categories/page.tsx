@@ -1,24 +1,59 @@
 import Card from "@/components/Card/Card";
 import PageHero from "@/components/PageHero/PageHero";
+import { getCategories, type CategorySummary } from "@/lib/data/categories";
 import styles from "./page.module.css";
 
-// I define this page's title and description so browsers and search engines can identify and summarize it.
-// I export them as metadata so Next.js can add them to the page's document head.
+// I export page metadata so browsers and search engines have a clear title and description.
 export const metadata = {
   title: "Categories | US Citizenship Flashcards",
   description: "Explore U.S. citizenship civics test question categories.",
 };
 
-// I make this page asynchronous so I can wait for the category data before rendering.
+// I force dynamic rendering so each request queries Azure SQL instead of serving prerendered data.
+export const dynamic = "force-dynamic";
+
+// I render the categories overview page using live data joined from Azure SQL.
 export default async function CategoriesPage() {
+  // I keep null as the initial value so a failed query can be distinguished from an empty list.
+  let categories: CategorySummary[] | null = null;
+
+  // I catch database errors so the page can render a friendly error message instead of crashing.
+  try {
+    categories = await getCategories();
+  } catch (error) {
+    console.error("Couldn't load categories:", error);
+  }
+
   return (
     <>
-      {/* I use the shared PageHero to introduce my categories page. */}
+      {/* I display the shared header banner for the categories page. */}
       <PageHero
         kicker="U.S. Citizenship Flashcards"
         title="Categories"
         description="Study questions for the U.S. naturalization civics test."
       />
+
+      <div className={styles.cardList}>
+        {/* I check null first to surface database errors before checking for an empty result set. */}
+        {categories === null ? (
+          <p className={styles.emptyState} role="alert">
+            We couldn&apos;t load categories right now. Please try again later.
+          </p>
+        ) : categories.length === 0 ? (
+          /* I show an empty state when the SQL query succeeds but returns no category rows. */
+          <p className={styles.emptyState}>There are no categories yet.</p>
+        ) : (
+          /* I map each SQL row to a Card using its database id as key and slug for the flashcards route. */
+          categories.map((category) => (
+            <Card
+              key={category.id}
+              href={`/flashcards/${category.slug}`}
+              title={category.name}
+              description={`${category.questionCount} questions`}
+            />
+          ))
+        )}
+      </div>
     </>
   );
 }
