@@ -1,0 +1,249 @@
+.deck {
+  width: 100%;
+  margin-block: 2rem;
+}
+
+.progress {
+  position: absolute;
+  top: 1.75rem;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cardScene {
+  position: relative;
+  width: 100%;
+  perspective: 1200px;
+}
+
+.card {
+  position: relative;
+  height: clamp(20rem, 58vh, 34rem);
+  transform-style: preserve-3d;
+  transition: transform 500ms ease;
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  justify-items: center;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+  border: 1px solid rgba(23, 43, 87, 0.15);
+  border-radius: 1.25rem;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 3px 12px rgba(30, 35, 50, 0.06);
+  backface-visibility: hidden;
+}
+
+.front {
+  border-top: 4px solid var(--navy);
+}
+
+.back {
+  transform: rotateY(180deg);
+  border-top: 4px solid var(--flag-red);
+}
+
+.sideLabel,
+.flipControl {
+  color: var(--flag-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sideLabel {
+  align-self: start;
+}
+
+.cardText {
+  width: min(100%, 48rem);
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.answerList {
+  display: grid;
+  gap: 0.75rem;
+  align-self: center;
+  width: min(100%, 42rem);
+  padding-left: 1.5rem;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1.5rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  align-items: center;
+}
+
+.arrow,
+.flipControl {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  font: inherit;
+}
+
+.arrow {
+  font-size: 2rem;
+}
+
+.arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.arrow:hover:not(:disabled) {
+  color: var(--flag-red);
+}
+
+.flipControl {
+  justify-self: center;
+  padding: 0.5rem;
+  background: transparent;
+  color: var(--flag-red);
+  white-space: nowrap;
+  transition: transform 180ms ease;
+}
+
+.flipControl:hover {
+  transform: translateY(-2px) scale(1.06) rotate(-2deg);
+}
+
+.flipControl:active {
+  transform: scale(0.96);
+}
+
+.arrow:focus-visible,
+.flipControl:focus-visible,
+.restartButton:focus-visible,
+.categoriesLink:focus-visible {
+  outline: 3px solid var(--flag-red);
+  outline-offset: 4px;
+}
+
+.completionPanel {
+  display: flex;
+  min-height: clamp(20rem, 58vh, 34rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid rgba(23, 43, 87, 0.15);
+  border-top: 4px solid var(--flag-red);
+  border-radius: 1.25rem;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 3px 12px rgba(30, 35, 50, 0.06);
+  text-align: center;
+}
+
+.completionContent {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: 1;
+}
+
+.confetti {
+  margin-bottom: 0.5rem;
+  font-size: 3rem;
+}
+
+.completionLabel {
+  margin-bottom: 0.5rem;
+  color: var(--flag-red);
+  font-weight: 700;
+}
+
+.completionTitle {
+  color: var(--navy);
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.cardCount {
+  margin-top: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--soft-blue);
+  color: var(--navy);
+}
+
+.completionActions {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.restartButton {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.restartButton:hover {
+  background: var(--flag-red);
+}
+
+.categoriesLink {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.categoriesLink:hover {
+  color: var(--flag-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .flipControl {
+    transition: none;
+  }
+
+  .flipControl:hover,
+  .flipControl:active {
+    transform: none;
+  }
+}

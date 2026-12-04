@@ -1,0 +1,306 @@
+.notice {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(23, 43, 87, 0.18);
+  border-left: 4px solid var(--flag-red);
+  border-radius: 0.75rem;
+  background: var(--soft-blue);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.panel {
+  margin-bottom: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid rgba(23, 43, 87, 0.12);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 3px 12px rgba(30, 35, 50, 0.04);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--flag-red);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  color: var(--navy);
+  font-size: 1.2rem;
+}
+
+.countBadge {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: var(--soft-blue);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.answerLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.answerId {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #f7f8fb;
+  color: #5d6575;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(23, 43, 87, 0.22);
+  border-radius: 0.6rem;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field input::placeholder {
+  color: #687184;
+}
+
+.field input:disabled,
+.field select:disabled {
+  background: #f7f8fb;
+  color: #5d6575;
+  cursor: not-allowed;
+}
+
+.questionPreview {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(23, 43, 87, 0.16);
+  border-left: 4px solid var(--navy);
+  border-radius: 0.7rem;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.questionPreview:disabled {
+  cursor: not-allowed;
+}
+
+.questionPreviewLabel,
+.fieldLabel {
+  color: var(--flag-red);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.selectedQuestion {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: var(--soft-blue);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.answerRow {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answerActions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.saveButton,
+.deleteButton,
+.addButton {
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--navy);
+  border-radius: 0.6rem;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+}
+
+.deleteButton {
+  border-color: var(--flag-red);
+  background: var(--white);
+  color: var(--flag-red);
+}
+
+.saveButton:disabled,
+.deleteButton:disabled,
+.addButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.helperText {
+  margin-top: 0.65rem;
+  color: #5d6575;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.addAnswer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(23, 43, 87, 0.14);
+}
+
+.addButton {
+  justify-self: start;
+}
+
+@media (min-width: 600px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .answerRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .addAnswer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+.questionList {
+  display: grid;
+  max-height: 18rem;
+  gap: 0.6rem;
+  overflow-y: auto;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.questionChoice {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(23, 43, 87, 0.16);
+  border-left: 4px solid var(--navy);
+  border-radius: 0.7rem;
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.questionChoice:hover,
+.questionChoiceSelected {
+  border-color: rgba(178, 34, 52, 0.4);
+  border-left-color: var(--flag-red);
+  background: var(--soft-blue);
+}
+
+.questionAnswerCount {
+  color: #5d6575;
+  font-size: 0.8rem;
+}
+
+.emptyState {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed rgba(23, 43, 87, 0.25);
+  border-radius: 0.75rem;
+  background: var(--soft-blue);
+  color: #30394b;
+  line-height: 1.5;
+}
+
+.feedback {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.7rem;
+  line-height: 1.5;
+}
+
+.feedbackError {
+  border-left: 4px solid var(--flag-red);
+  background: #fff0f1;
+  color: #8b1e2d;
+}
+
+.feedbackSuccess {
+  border-left: 4px solid var(--navy);
+  background: var(--soft-blue);
+  color: var(--navy);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.questionChoice:focus-visible,
+.saveButton:focus-visible,
+.deleteButton:focus-visible,
+.addButton:focus-visible {
+  outline: 3px solid var(--flag-red);
+  outline-offset: 3px;
+}
+
+.saveButton:not(:disabled),
+.deleteButton:not(:disabled),
+.addButton:not(:disabled) {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questionChoice,
+  .saveButton,
+  .deleteButton,
+  .addButton {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

@@ -1,0 +1,16 @@
+.backLink {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--flag-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.emptyState {
+  padding: 1rem;
+  border: 1px solid rgba(23, 43, 87, 0.2);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--navy);
+}
