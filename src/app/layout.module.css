@@ -1,3 +1,4 @@
+/* I create the main page area with enough height, spacing, and a red accent. */
 .main {
   position: relative;
   min-height: calc(100vh - 64px);
@@ -6,6 +7,7 @@
   background: var(--soft-blue);
 }
 
+/* I add a subtle Capitol illustration behind the content without blocking interaction. */
 .main::before {
   position: absolute;
   inset: 0;
@@ -16,12 +18,14 @@
   mask-image: linear-gradient(to left, #000 35%, transparent 100%);
 }
 
+/* I center the page content and keep it at a readable width. */
 .content {
   position: relative;
   width: min(100%, 46rem);
   margin-inline: auto;
 }
 
+/* I adjust the layout and background illustration for smaller screens. */
 @media (max-width: 699px) {
   .main {
     padding-block: 2rem 3rem;

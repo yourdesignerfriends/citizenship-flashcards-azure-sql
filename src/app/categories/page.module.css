@@ -1,8 +1,10 @@
+/* I arrange category cards in a grid with consistent spacing. */
 .cardList {
   display: grid;
   gap: 0.75rem;
 }
 
+/* I make empty and error messages easy to read beside the category cards. */
 .emptyState {
   padding: 1rem;
   border: 1px solid rgba(23, 43, 87, 0.2);

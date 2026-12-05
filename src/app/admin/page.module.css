@@ -1,3 +1,4 @@
+/* I style the database error message so it is easy to notice. */
 .notice {
   margin-bottom: 1.25rem;
   padding: 0.9rem 1rem;
@@ -9,6 +10,7 @@
   line-height: 1.5;
 }
 
+/* I present each admin step as a separate white panel. */
 .panel {
   margin-bottom: 1.25rem;
   padding: clamp(1rem, 3vw, 1.5rem);
@@ -18,6 +20,7 @@
   box-shadow: 0 3px 12px rgba(30, 35, 50, 0.04);
 }
 
+/* I align each panel's heading and optional count badge. */
 .panelHeading {
   display: flex;
   align-items: flex-start;
@@ -26,6 +29,7 @@
   margin-bottom: 1.1rem;
 }
 
+/* I distinguish short section labels from the main panel title. */
 .eyebrow {
   margin-bottom: 0.35rem;
   color: var(--flag-red);
@@ -40,6 +44,7 @@
   font-size: 1.2rem;
 }
 
+/* I keep counts in compact badges that match the page palette. */
 .countBadge {
   flex: 0 0 auto;
   padding: 0.35rem 0.6rem;
@@ -50,11 +55,13 @@
   font-weight: 700;
 }
 
+/* I arrange category and search controls in a simple grid. */
 .filters {
   display: grid;
   gap: 1rem;
 }
 
+/* I stack each form label above its control and keep long fields contained. */
 .field {
   display: grid;
   min-width: 0;
@@ -64,12 +71,14 @@
   font-weight: 700;
 }
 
+/* I place each answer number beside its database ID. */
 .answerLabel {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+/* I make the answer ID visible without competing with the answer text. */
 .answerId {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
@@ -79,6 +88,7 @@
   font-weight: 600;
 }
 
+/* I give form controls consistent sizing, borders, and colors. */
 .field input,
 .field select {
   width: 100%;
@@ -96,6 +106,7 @@
   color: #687184;
 }
 
+/* I make disabled controls look inactive and prevent the enabled cursor. */
 .field input:disabled,
 .field select:disabled {
   background: #f7f8fb;
@@ -103,6 +114,7 @@
   cursor: not-allowed;
 }
 
+/* I style the read-only question preview used in the panel. */
 .questionPreview {
   display: grid;
   width: 100%;
@@ -123,6 +135,7 @@
   cursor: not-allowed;
 }
 
+/* I use a shared label style for the question and selected-question labels. */
 .questionPreviewLabel,
 .fieldLabel {
   color: var(--flag-red);
@@ -132,6 +145,7 @@
   text-transform: uppercase;
 }
 
+/* I separate the selected question from the answer fields. */
 .selectedQuestion {
   display: grid;
   gap: 0.45rem;
@@ -143,16 +157,23 @@
   line-height: 1.5;
 }
 
+/* I group each answer field and leave extra room between consecutive answers. */
 .answerRow {
   display: grid;
   gap: 0.75rem;
 }
 
+.answerRow + .answerRow {
+  margin-top: 1.5rem;
+}
+
+/* I keep each answer's action buttons together. */
 .answerActions {
   display: flex;
   gap: 0.6rem;
 }
 
+/* I give action buttons a consistent size and use red to distinguish deletion. */
 .saveButton,
 .deleteButton,
 .addButton {
@@ -172,6 +193,7 @@
   color: var(--flag-red);
 }
 
+/* I show which actions are temporarily unavailable. */
 .saveButton:disabled,
 .deleteButton:disabled,
 .addButton:disabled {
@@ -179,6 +201,7 @@
   cursor: not-allowed;
 }
 
+/* I explain constraints near the answer fields. */
 .helperText {
   margin-top: 0.65rem;
   color: #5d6575;
@@ -186,6 +209,7 @@
   line-height: 1.45;
 }
 
+/* I separate the new-answer form from the existing answers. */
 .addAnswer {
   display: grid;
   gap: 0.75rem;
@@ -198,6 +222,7 @@
   justify-self: start;
 }
 
+/* I place controls side by side when there is enough screen width. */
 @media (min-width: 600px) {
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,6 +238,8 @@
     align-items: end;
   }
 }
+
+/* I keep the question list scrollable when it contains many questions. */
 .questionList {
   display: grid;
   max-height: 18rem;
@@ -222,6 +249,7 @@
   list-style: none;
 }
 
+/* I make each question easy to select and visually consistent with the panel. */
 .questionChoice {
   display: grid;
   width: 100%;
@@ -238,6 +266,7 @@
   text-align: left;
 }
 
+/* I highlight the question under the pointer or currently selected. */
 .questionChoice:hover,
 .questionChoiceSelected {
   border-color: rgba(178, 34, 52, 0.4);
@@ -245,11 +274,13 @@
   background: var(--soft-blue);
 }
 
+/* I show the number of answers in a quieter text style. */
 .questionAnswerCount {
   color: #5d6575;
   font-size: 0.8rem;
 }
 
+/* I give empty results a clear, low-emphasis container. */
 .emptyState {
   margin-top: 1rem;
   padding: 1rem;
@@ -260,6 +291,7 @@
   line-height: 1.5;
 }
 
+/* I provide a shared layout for success and error feedback. */
 .feedback {
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
@@ -267,6 +299,7 @@
   line-height: 1.5;
 }
 
+/* I use red styling to distinguish errors from successful actions. */
 .feedbackError {
   border-left: 4px solid var(--flag-red);
   background: #fff0f1;
@@ -279,6 +312,7 @@
   color: var(--navy);
 }
 
+/* I keep keyboard focus visible so the controls can be used accessibly. */
 .field input:focus-visible,
 .field select:focus-visible,
 .questionChoice:focus-visible,
@@ -289,12 +323,14 @@
   outline-offset: 3px;
 }
 
+/* I show a pointer only when an action is available. */
 .saveButton:not(:disabled),
 .deleteButton:not(:disabled),
 .addButton:not(:disabled) {
   cursor: pointer;
 }
 
+/* I remove transitions for users who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .questionChoice,
   .saveButton,

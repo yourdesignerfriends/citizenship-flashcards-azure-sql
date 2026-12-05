@@ -1,6 +1,10 @@
+// I use Card to turn each database category into a link to its flashcards.
 import Card from "@/components/Card/Card";
+// I use PageHero to give this page the same introductory banner as the rest of the app.
 import PageHero from "@/components/PageHero/PageHero";
+// I load category data from Azure SQL and use CategorySummary to type each result.
 import { getCategories, type CategorySummary } from "@/lib/data/categories";
+// I apply the styles scoped to the categories page.
 import styles from "./page.module.css";
 
 // I export page metadata so browsers and search engines have a clear title and description.

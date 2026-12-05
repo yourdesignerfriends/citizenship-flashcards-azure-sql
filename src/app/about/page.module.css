@@ -1,9 +1,11 @@
+/* I place my photo and story next to each other on wider screens. */
 .profile {
   display: flex;
   align-items: center;
   gap: 2rem;
 }
 
+/* I keep my photo proportional, bounded in size, and softly rounded. */
 .photo {
   width: min(100%, 16rem);
   height: auto;
@@ -11,12 +13,14 @@
   object-fit: cover;
 }
 
+/* I limit the story width and make the text comfortable to read. */
 .story {
   max-width: 30rem;
   color: #30394b;
   line-height: 1.7;
 }
 
+/* I stack the photo and story on smaller screens. */
 @media (max-width: 699px) {
   .profile {
     flex-direction: column;
@@ -24,6 +28,7 @@
     gap: 1.25rem;
   }
 
+  /* I reduce the photo size so it fits comfortably on a phone. */
   .photo {
     width: min(100%, 12rem);
   }

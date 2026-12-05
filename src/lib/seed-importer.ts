@@ -1,21 +1,28 @@
 // I restrict this module to server-side execution so database credentials and file access stay on the server.
 import "server-only";
+// I use readFile to load the seed JSON without blocking the server thread.
 import { readFile } from "node:fs/promises";
+// I use join to build the seed file path in a platform-independent way.
 import { join } from "node:path";
+// I use the SQL Server driver for typed parameters and transactions.
 import sql from "mssql";
+// I reuse the shared connection pool to connect to Azure SQL.
 import { getPool } from "@/lib/db";
 
+// I describe the question shape expected in the seed JSON.
 type SeedQuestion = {
   text: string;
   answers: string[];
 };
 
+// I describe each category and its nested questions in the seed JSON.
 type SeedCategory = {
   name: string;
   slug: string;
   questions: SeedQuestion[];
 };
 
+// I report how many rows the importer inserted or reused.
 export type ImportSummary = {
   categoriesInserted: number;
   categoriesReused: number;
@@ -45,6 +52,7 @@ function parseSeedCategories(raw: unknown): SeedCategory[] {
     throw new Error("seed-data.json must contain a non-empty array of categories.");
   }
 
+  // I validate and normalize each category before including it in the import.
   return raw.map((item, cIdx) => {
     const category = item as Record<string, unknown>;
     const name = requireText(category?.name, `categories[${cIdx}].name`, 120);
@@ -54,6 +62,7 @@ function parseSeedCategories(raw: unknown): SeedCategory[] {
       throw new Error(`categories[${cIdx}].questions must be a non-empty array.`);
     }
 
+    // I validate every question and its list of accepted answers.
     const questions = category.questions.map((qItem, qIdx) => {
       const question = qItem as Record<string, unknown>;
       const text = requireText(
@@ -68,6 +77,7 @@ function parseSeedCategories(raw: unknown): SeedCategory[] {
         );
       }
 
+      // I trim and length-check every answer before sending it to SQL.
       const answers = question.answers.map((ans, aIdx) =>
         requireText(
           ans,
@@ -85,17 +95,21 @@ function parseSeedCategories(raw: unknown): SeedCategory[] {
 
 // I read and parse the private JSON file located outside public/.
 async function readSeedFile(): Promise<SeedCategory[]> {
+  // I resolve the seed file from the project root so the importer can find it from any route.
   const filePath = join(process.cwd(), "database", "seed-data.json");
   const content = await readFile(filePath, "utf8");
+  // I parse untrusted JSON and validate its complete structure before importing it.
   return parseSeedCategories(JSON.parse(content));
 }
 
 // I import categories, questions, and answers inside a transaction while avoiding duplicates.
 export async function importSeedData(): Promise<ImportSummary> {
+  // I validate the seed file before opening a database connection.
   const categories = await readSeedFile();
   const pool = await getPool();
   const transaction = new sql.Transaction(pool);
 
+  // I initialize counters so I can report which records were new or already present.
   const summary: ImportSummary = {
     categoriesInserted: 0,
     categoriesReused: 0,
@@ -105,6 +119,7 @@ export async function importSeedData(): Promise<ImportSummary> {
     answersReused: 0,
   };
 
+  // I begin one transaction so a failed import can be rolled back as a whole.
   await transaction.begin();
 
   try {
@@ -135,6 +150,7 @@ export async function importSeedData(): Promise<ImportSummary> {
         summary.categoriesReused += 1;
       }
 
+      // I find or insert each question under the category ID.
       for (const question of category.questions) {
         const existingQuestion = await transaction
           .request()
@@ -164,6 +180,7 @@ export async function importSeedData(): Promise<ImportSummary> {
           summary.questionsReused += 1;
         }
 
+        // I find or insert each accepted answer under its question ID.
         for (const answerText of question.answers) {
           const existingAnswer = await transaction
             .request()
@@ -193,9 +210,11 @@ export async function importSeedData(): Promise<ImportSummary> {
       }
     }
 
+    // I commit all imported records only after every category succeeds.
     await transaction.commit();
     return summary;
   } catch (error) {
+    // I undo partial database changes and rethrow the error for the API route to handle.
     await transaction.rollback();
     throw error;
   }

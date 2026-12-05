@@ -1,18 +1,25 @@
 "use client";
 
+// I use Next.js Link to navigate back to the categories without a full page reload.
 import Link from "next/link";
+// I use React state to track the active card and study progress.
 import { useState } from "react";
+// I reuse the question type provided by the database data layer.
 import type { FlashcardQuestion } from "@/lib/data/flashcards";
+// I apply the styles scoped to the flashcard deck.
 import styles from "./FlashcardDeck.module.css";
 
+// I require the category's question list as input to the deck.
 type FlashcardDeckProps = {
   questions: FlashcardQuestion[];
 };
 
 // I manage the active card, its visible side, and the completion screen for this study session.
 export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
+  // I start with the first question and show its question side.
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  // I track whether the learner has advanced past the final question.
   const [isComplete, setIsComplete] = useState(false);
 
   // I return to the question side whenever the learner moves to another card.
@@ -44,6 +51,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
       <section className={styles.deck} aria-labelledby="completion-title">
         <div className={styles.completionPanel}>
           <div className={styles.completionContent}>
+            {/* I mark the confetti as decorative so screen readers skip it. */}
             <span className={styles.confetti} aria-hidden="true">
               🎉
             </span>
@@ -51,12 +59,14 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
             <h2 className={styles.completionTitle} id="completion-title">
               Completed!
             </h2>
+            {/* I show how many questions the learner completed. */}
             <p className={styles.cardCount}>
               {questions.length} {questions.length === 1 ? "card" : "cards"}
             </p>
           </div>
 
           <div className={styles.completionActions}>
+            {/* I let the learner reset the deck and study it again. */}
             <button
               className={styles.restartButton}
               type="button"
@@ -64,6 +74,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
             >
               Restart
             </button>
+            {/* I let the learner return to the category list. */}
             <Link className={styles.categoriesLink} href="/categories">
               Back to categories
             </Link>
@@ -73,10 +84,12 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
     );
   }
 
+  // I get the question at the current position; the parent renders this deck only when questions exist.
   const question = questions[currentIndex];
 
   // I let the learner turn the current card over and read its accepted answers.
   function renderAnswer() {
+    // I explain when the selected question does not have any answers yet.
     if (question.answers.length === 0) {
       return (
         <>
@@ -86,6 +99,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
       );
     }
 
+    // I list all accepted answers and use a plural label when there is more than one.
     return (
       <>
         <p className={styles.sideLabel}>
@@ -128,6 +142,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
 
         {/* I place the navigation arrows and flip action inside the card's bottom edge. */}
         <nav className={styles.controls} aria-label="Flashcard navigation">
+          {/* I disable Previous on the first question to prevent moving before the deck. */}
           <button
             className={styles.arrow}
             type="button"
@@ -138,6 +153,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
             ‹
           </button>
 
+          {/* I toggle between the question and answer sides of the active card. */}
           <button
             className={styles.flipControl}
             type="button"
@@ -146,6 +162,7 @@ export default function FlashcardDeck({ questions }: FlashcardDeckProps) {
             {isFlipped ? "Show question" : "Show answer"}
           </button>
 
+          {/* I advance to the next question or finish the deck when this is the last one. */}
           <button
             className={styles.arrow}
             type="button"

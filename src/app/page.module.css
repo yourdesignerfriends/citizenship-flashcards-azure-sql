@@ -1,3 +1,4 @@
+/* I place the illustration and study message side by side on larger screens. */
 .motivation {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -7,12 +8,14 @@
   line-height: 1.6;
 }
 
+/* I stack the message content and align it to the start of its column. */
 .message {
   display: grid;
   justify-items: start;
   gap: 1.25rem;
 }
 
+/* I make the illustration responsive while preserving its proportions. */
 .illustration {
   display: block;
   width: 100%;
@@ -20,6 +23,7 @@
   border-radius: 0.85rem;
 }
 
+/* I style the study link as the page's main call-to-action button. */
 .button {
   display: inline-block;
   padding: 0.75rem 1.25rem;
@@ -31,11 +35,13 @@
   transition: background-color 0.18s ease;
 }
 
+/* I give the button visual feedback when it is hovered or keyboard-focused. */
 .button:hover,
 .button:focus-visible {
   background: #243d73;
 }
 
+/* I stack the illustration and message on narrow screens. */
 @media (max-width: 699px) {
   .motivation {
     grid-template-columns: 1fr;
