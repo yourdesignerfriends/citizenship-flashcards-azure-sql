@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   // I return a client error when the request is missing valid input.
   if (questionId === null || answerText === null) {
     return Response.json(
-      { error: "Choose a question and enter an answer of 1–500 characters." },
+      { error: "Choose a question and enter an answer of 1-500 characters." },
       { status: 400 }
     );
   }

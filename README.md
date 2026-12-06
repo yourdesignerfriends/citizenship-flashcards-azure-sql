@@ -4,7 +4,7 @@ I built this application to help people prepare for the U.S. naturalization civi
 
 I use Azure SQL as the relational database for the categories, questions, and accepted answers. My Next.js application retrieves that data on the server. In the development only admin panel, the user can edit, add, or delete accepted answers; those changes are saved directly to the configured database. I keep the question text read only in that panel.
 
-**Software demo video:** I will add my 4–5 minute YouTube demonstration here after I record the application, code, and database walkthrough.
+[Software Demo Video](https://www.youtube.com/watch?v=CsvSGfrHbEA)
 
 ## Running the application
 
@@ -43,5 +43,5 @@ I developed this application with Visual Studio Code, Node.js, npm, and Azure SQ
 # Future Work
 
 - Add authentication before making answer management available outside local development.
-- I plan to add automated tests for the database-backed pages and answer-management actions.
+- I would like to add answer checking and practice quizzes so users can test their knowledge of the citizenship civics questions.
 - Deploy my app on Vercel
