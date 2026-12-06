@@ -16,6 +16,10 @@ I use Azure SQL Database and define my schema in `database/schema.sql`. I separa
 
 I use auto generated integer IDs for each table. I define foreign keys from `Questions` to `Categories` and from `Answers` to `Questions`, with cascading deletes so dependent records are removed with their parent.
 
+My application retrieves data with SQL queries and uses LEFT JOIN to combine categories, questions, and answers. It displays the retrieved information as interactive flashcards.
+
+My application also demonstrates all four data operations. I can insert a new answer, modify an existing answer, and delete an answer through the development admin panel. Server side code sends parameterized SQL requests to Azure SQL, receives the results, and uses them to update the interface. The LEFT JOIN between my tables also meets the additional database requirement.
+
 # Development Environment
 
 I developed this application with Visual Studio Code, Node.js, npm, and Azure SQL Database. Use Next.js with the App Router, React, and TypeScript for the application, and the `mssql` package to connect to SQL Server.
