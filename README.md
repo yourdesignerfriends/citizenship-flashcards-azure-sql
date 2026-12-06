@@ -6,20 +6,6 @@ I use Azure SQL as the relational database for the categories, questions, and ac
 
 [Software Demo Video](https://www.youtube.com/watch?v=CsvSGfrHbEA)
 
-## Running the application
-
-I need Node.js, npm, and an Azure SQL database to run the application.
-
-1. Run `database/schema.sql` against my Azure SQL database to create the tables.
-
-2. Create a `.env.local` file in the project root and set my database connection values and keep these credentials private and never commit them to source control. I also make sure my development machine is allowed through the Azure SQL firewall.
-
-3. Install the dependencies and start the development server:
-   npm install
-   npm run dev
-
-4. I open [http://localhost:3000](http://localhost:3000), choose **Study now**, and select a category to begin studying.
-
 # Relational Database
 
 I use Azure SQL Database and define my schema in `database/schema.sql`. I separate the data into three related tables:
@@ -33,6 +19,18 @@ I use auto generated integer IDs for each table. I define foreign keys from `Que
 # Development Environment
 
 I developed this application with Visual Studio Code, Node.js, npm, and Azure SQL Database. Use Next.js with the App Router, React, and TypeScript for the application, and the `mssql` package to connect to SQL Server.
+
+I need Node.js, npm, and an Azure SQL database to run the application.
+
+1. Run `database/schema.sql` against my Azure SQL database to create the tables.
+
+2. Create a `.env.local` file in the project root and set my database connection values and keep these credentials private and never commit them to source control. I also make sure my development machine is allowed through the Azure SQL firewall.
+
+3. Install the dependencies and start the development server:
+   npm install
+   npm run dev
+
+4. I open [http://localhost:3000](http://localhost:3000), choose **Study now**, and select a category to begin studying.
 
 # Useful Websites
 
